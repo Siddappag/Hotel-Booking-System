@@ -74,14 +74,14 @@ Go to: **http://localhost:3000**
 ## Screenshots
 
 ### Booking Tab - Make a Reservation
-![Booking System](screenshots/booking-screen.png)
+![Booking System](assets/booking-screen.png)
 - Guest booking form with all required fields
 - Real-time room selection dropdown
 - Date picker for check-in and check-out
 - Booking history table showing all reservations
 
 ### Rooms Tab - Manage Inventory
-![Room Management](screenshots/rooms-screen.png)
+![Room Management](assets/rooms-screen.png)
 - Add new room form with room details
 - Room type selection (Single, Double, Suite, Deluxe)
 - Real-time available rooms table
