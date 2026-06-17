@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏨 Hotel Booking System</h1>
+        
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('rooms')">Rooms</button>
+            <button class="tab-btn" onclick="switchTab('bookings')">Bookings</button>
+        </div>
+
+        <!-- ROOMS TAB -->
+        <div id="rooms" class="tab-content active">
+            <h2>Room Management</h2>
+            
+            <!-- Add Room Form -->
+            <div class="form-section">
+                <h3>Add New Room</h3>
+                <form id="addRoomForm">
+                    <input type="text" id="roomNumber" placeholder="Room Number (e.g., 101)" required>
+                    <select id="roomType" required>
+                        <option value="">Select Room Type</option>
+                        <option value="Single">Single</option>
+                        <option value="Double">Double</option>
+                        <option value="Suite">Suite</option>
+                        <option value="Deluxe">Deluxe</option>
+                    </select>
+                    <input type="number" id="pricePerNight" placeholder="Price per Night" step="0.01" required>
+                    <input type="number" id="capacity" placeholder="Capacity (persons)" min="1" required>
+                    <button type="submit" class="btn btn-primary">Add Room</button>
+                </form>
+                <div id="addRoomMessage" class="message"></div>
+            </div>
+
+            <!-- List Rooms -->
+            <div class="form-section">
+                <h3>Available Rooms</h3>
+                <table id="roomsTable" class="table">
+                    <thead>
+                        <tr>
+                            <th>Room Number</th>
+                            <th>Type</th>
+                            <th>Price/Night</th>
+                            <th>Capacity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="4" class="text-center">Loading rooms...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- BOOKINGS TAB -->
+        <div id="bookings" class="tab-content">
+            <h2>Booking System</h2>
+            
+            <!-- Book a Room Form -->
+            <div class="form-section">
+                <h3>Make a Booking</h3>
+                <form id="bookingForm">
+                    <input type="text" id="guestName" placeholder="Guest Name" required>
+                    <input type="email" id="guestEmail" placeholder="Email" required>
+                    <input type="tel" id="guestPhone" placeholder="Phone Number" required>
+                    
+                    <select id="bookingRoomId" required>
+                        <option value="">Select Room</option>
+                    </select>
+                    
+                    <input type="date" id="checkInDate" required>
+                    <input type="date" id="checkOutDate" required>
+                    <input type="number" id="numGuests" placeholder="Number of Guests" min="1" required>
+                    
+                    <button type="submit" class="btn btn-primary">Book Room</button>
+                </form>
+                <div id="bookingMessage" class="message"></div>
+            </div>
+
+            <!-- Booking History -->
+            <div class="form-section">
+                <h3>Booking History</h3>
+                <button class="btn btn-secondary" onclick="loadBookings()">Refresh Bookings</button>
+                <table id="bookingsTable" class="table">
+                    <thead>
+                        <tr>
+                            <th>Guest Name</th>
+                            <th>Room</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Status</th>
+                            <th>Total Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="7" class="text-center">Loading bookings...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
